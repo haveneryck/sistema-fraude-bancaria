@@ -10,12 +10,12 @@
 
 ## 📋 Sobre o Projeto
 
-O sistema treina um modelo de Machine Learning com dados históricos de transações bancárias, persistidos em um banco PostgreSQL, e classifica novas transações como **fraude** ou **não fraude** com base nos padrões aprendidos.
+O sistema treina um modelo de Machine Learning com dados de exemplo de transações bancárias, persistidos em um banco PostgreSQL, e classifica novas transações como **fraude** ou **não fraude** com base nos padrões aprendidos.
 
 ### Funcionalidades
 
 - Persistência de dados de treino em banco PostgreSQL via Spring Data JPA
-- Treinamento de modelo com dados reais consultados do banco (não mais fixos no código)
+- Treinamento de modelo com dados de exemplo consultados do banco (não mais fixos no código)
 - Classificação de novas transações em tempo real
 - Arquitetura com responsabilidade única: lógica de ML isolada da camada de persistência e da camada Spring Boot
 
@@ -36,7 +36,7 @@ src/main/java/com/haveneryck/sistemafraudebancaria/
 |-------|-----------|
 | 1. Coleta de dados | Transações bancárias armazenadas no PostgreSQL, com atributos: valor, origem e classificação (fraude/não fraude) |
 | 2. Persistência | Dados de treino gerenciados via Spring Data JPA (Entity `Transacao` + `TransacaoRepository`) |
-| 3. Treinamento | Modelo treinado com algoritmo J48 (árvore de decisão) via Weka, usando dados reais consultados do banco |
+| 3. Treinamento | Modelo treinado com algoritmo J48 (árvore de decisão) via Weka, usando dados de exemplo consultados do banco |
 | 4. Classificação | Novas transações classificadas em tempo real pelo modelo treinado |
 
 ## 🧩 Desafio Técnico: Integração ML + Persistência

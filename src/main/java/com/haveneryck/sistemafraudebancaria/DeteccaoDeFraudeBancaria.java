@@ -4,6 +4,8 @@ package com.haveneryck.sistemafraudebancaria;
 
 import weka.classifiers.Classifier; // Interface que define metodos obrigatorios para algoritimos de classificação
 import weka.classifiers.trees.J48; // Algoritimo de decisão que aprende a responder: "é fraude? sim ou não?"
+import weka.classifiers.Evaluation; // Mede o desempenho do modelo
+import java.util.Random; // Usado para embaralhar os dados antes de dividir
 
 import weka.core.Attribute; // Representa uma coluna dos dados (Ex: "valor", "origem")
 import weka.core.Instance; // Representa uma linha de dados (como uma linha do excel)
@@ -96,6 +98,19 @@ public class DeteccaoDeFraudeBancaria {
     public void treinarModelo() throws Exception{
         classificador = new J48(); // Cria o modelo de decisão chamado J48 (método matemático)
         classificador.buildClassifier(dadosTreinamento);
+    }
+
+    // AVALIAÇÃO DO MODELO (validação cruzada)
+    /* Divide os dados em 10 partes: treina com 9 e testa com a que ficou de fora,
+     * repetindo até que todas tenham sido usadas como teste.
+     */
+    public void avaliarModelo() throws Exception {
+        Evaluation avaliacao = new Evaluation(dadosTreinamento);
+        avaliacao.crossValidateModel(new J48(), dadosTreinamento, 10, new Random(1));
+
+        System.out.printf("Acertos na validação cruzada: %.0f de %d (%.1f%%)%n",
+                avaliacao.correct(), dadosTreinamento.numInstances(), avaliacao.pctCorrect());
+        System.out.println(avaliacao.toMatrixString("Matriz de confusão"));
     }
 
     // ETAPA 6: CLASSIFICAÇÂO DE NOVAS TRANSAÇÕES

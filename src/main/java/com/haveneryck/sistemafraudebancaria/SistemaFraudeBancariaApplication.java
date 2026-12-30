@@ -31,6 +31,9 @@ public class SistemaFraudeBancariaApplication {
                 // ETAPA 5 - Treinar modelo
                 detector.treinarModelo();
 
+                // Avaliar modelo com validação cruzada
+                detector.avaliarModelo();
+
                 // ETAPA 6 - Classificar novas transações
                 String resultado1 = detector.classificarTransacao(5000, "internacional");
                 String resultado2 = detector.classificarTransacao(200, "nacional");

@@ -100,6 +100,19 @@ Transação: valor=150.00, origem=nacional
 Resultado: Fraude: não
 
 
+## 📊 Avaliação do Modelo
+
+O modelo é avaliado com **validação cruzada (10 partes)**: treina com 9 partes e testa com a que ficou de fora, até todas serem usadas como teste.
+
+**Resultado: 28 acertos em 32 (87,5%)**
+
+| | Previsto: não fraude | Previsto: fraude |
+|---|---|---|
+| **Real: não fraude** | 13 | 3 |
+| **Real: fraude** | 1 | 15 |
+
+**Limitações:** são apenas 32 transações de exemplo, então o resultado não representa o desempenho em um cenário bancário real. Com esses dados, a árvore usa só o valor da transação (acima de 700 é fraude), sem considerar a origem.
+
 ## 🏗️ Decisões de Arquitetura
 
 - **Responsabilidade única**: a classe `DeteccaoDeFraudeBancaria` encapsula toda a lógica de ML, separada da camada de persistência (`model`/`repository`) e da inicialização Spring Boot
